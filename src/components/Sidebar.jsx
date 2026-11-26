@@ -21,9 +21,9 @@ export default function Sidebar({ activeTab, setActiveTab }) {
     },
     {
       id: 'product',
-      label: 'Product & Swap Demo',
+      label: 'Hardware Architecture',
       icon: Cpu,
-      description: '1.2 kWh hardware, 2-min swap & UPI'
+      description: 'Animated 1.2 kWh IP65 unit cutaway'
     },
     {
       id: 'telemetry',

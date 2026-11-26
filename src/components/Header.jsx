@@ -4,8 +4,8 @@ import { HUBS, FLEET_STATUSES } from '../data/batteryFleetData';
 
 const MODULE_HEADERS = {
   product: {
-    title: 'EV-Cycle 1.2 kWh Product & Vendor Swap Experience',
-    subtitle: 'IP65 Hardware Cutaway • 2-Min Depot Swap & UPI Unlock • Stall Load Specs',
+    title: 'EV-Cycle 1.2 kWh Hardware Architecture',
+    subtitle: 'Interactive Animated Cutaway • 16S LFP Core • Smart BMS • 300W Pure Sine Inverter',
     badge: 'BIS IS 16893 Hardware',
     icon: Cpu,
   },

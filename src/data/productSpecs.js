@@ -1,5 +1,5 @@
-// Verified physical specifications, stall appliance loads, and rollout milestones
-// Directly sourced from EV_Cycle_Project_Report.md (Sections 2, 3, 6, 7 & Tables 1–4)
+// Verified physical specifications and rollout milestones
+// Directly sourced from EV_Cycle_Project_Report.md (Sections 2, 3, 6, 7 & Tables 2, 3, 4)
 
 export const HARDWARE_HOTSPOTS = [
   {
@@ -7,151 +7,105 @@ export const HARDWARE_HOTSPOTS = [
     number: '01',
     title: '16S Prismatic LFP Cell Array',
     subtitle: '48V Nominal • 25Ah (1.2 kWh Usable)',
-    bomCost: '₹2,100 (Feedstock: ₹1,500/kWh)',
+    bomCost: '₹2,100',
+    bomShare: '32.3%',
+    keyMetric: '270°C Thermal Safe',
+    whyItMatters:
+      'Retired EV cells still retain 75%–85% capacity. By standardizing on Lithium Iron Phosphate (LFP) with zero cobalt or nickel, the pack safely survives 45°C unshaded Indian summer streets for 5–8 more years.',
     standard: 'ΔIR ≤ 2.0 mΩ EIS Screened • 75%–85% SoH',
     summary:
-      'Harvested from decommissioned commercial 2W/3W EV packs and binned via 4-minute automated EIS diagnostics.',
+      'Harvested from decommissioned commercial 2W/3W EV packs and matched via 4-minute automated EIS impedance binning.',
     specs: [
-      'Chemistry: Lithium Iron Phosphate (0% Cobalt / Nickel)',
-      'Thermal Runaway Onset: >270°C (vs 210°C for NMC)',
+      'Chemistry: LiFePO4 (0% Cobalt / Nickel — zero conflict minerals)',
+      'Thermal Runaway Threshold: >270°C (vs 210°C for legacy NMC)',
       'Stationary Lifespan: 2,500–3,500 cycles (5–8 additional years)',
     ],
-    svgX: 220,
-    svgY: 138,
+    svgX: 244,
+    svgY: 168,
   },
   {
     id: 'liner',
     number: '02',
     title: 'Phase-Change Flame-Retardant Liner',
     subtitle: 'Passive Thermal Buffering Sleeve',
-    bomCost: 'Included in Pack Assembly (₹1,300 QA/Assy)',
-    standard: 'Engineered for 45°C Indian Summer Stalls',
+    bomCost: 'Included',
+    bomShare: 'In Assy',
+    keyMetric: '45°C Ambient Rated',
+    whyItMatters:
+      'Absorbs localized heat spikes without noisy cooling fans that clog with street dust or draw parasitic battery power.',
+    standard: 'Zero-Propagation Thermal Barrier',
     summary:
-      'Absorbs localized cell heat spikes and acts as a non-combustible thermal barrier between prismatic cell banks.',
+      'Wraps the 16S prismatic cell bank in a non-combustible phase-change composite sleeve engineered for outdoor markets.',
     specs: [
-      'Prevents thermal propagation across adjacent cells',
-      'Protects pack stability in unshaded outdoor night markets',
-      'Zero active fan failure risk in dusty street corridors',
+      'Absorbs latent heat spikes to prevent cell-to-cell thermal propagation',
+      'Zero moving fan parts—immune to roadside dust, grease, and soot',
+      'Maintains uniform pack temperature well below the 55°C cutoff ceiling',
     ],
-    svgX: 98,
-    svgY: 118,
+    svgX: 112,
+    svgY: 146,
   },
   {
     id: 'bms',
     number: '03',
     title: 'Smart Active-Balancing BMS + 4G IoT',
     subtitle: 'IS 16893 & IS 16046 Safety Controller',
-    bomCost: '₹1,500 (BMS + 4G Cellular Module)',
-    standard: 'ΔV < 25 mV Active Balancing • 55°C Dual Cutoff',
+    bomCost: '₹1,500',
+    bomShare: '23.1%',
+    keyMetric: '55°C Dual Cutoff',
+    whyItMatters:
+      'Acts as both safety watchdog and anti-theft lock: balances all 16 cells within 25 mV, cuts power at 55°C, and disables 230V output over 4G if daily UPI tokens expire.',
+    standard: 'ΔV < 25 mV Balancing • BIS IS 16893',
     summary:
-      'Monitors all 16 series cell voltages, enforces dual 55°C thermal cutoffs, tracks GPS geofencing, and executes PAYG UPI token relays.',
+      'Monitors every series cell in real time, enforces dual NTC thermal cutoffs, tracks GPS geofencing, and binds the Digital Battery Passport.',
     specs: [
-      'Remote 4G IoT power disablement on delinquent accounts',
-      'Live Digital Battery Passport & CPCB chain-of-custody telemetry',
-      'Dual redundant NTC thermal probes with hard MOSFET cutoff at 55°C',
+      'Remote 4G IoT PAYG relay cuts output to 0V on delinquent or stolen units',
+      'Active cell balancing maintains ΔV < 25 mV across all 16 series cells',
+      'Dual redundant 55°C thermal sensors trigger instant hardware MOSFET trip',
     ],
-    svgX: 176,
-    svgY: 89,
+    svgX: 142,
+    svgY: 100,
   },
   {
     id: 'inverter',
     number: '04',
     title: '300W Pure Sine-Wave Inverter & Ports',
     subtitle: '230V AC • 12V DC • 5V USB Output Panel',
-    bomCost: '₹1,600 (Inverter + IP65 Shell)',
+    bomCost: '₹1,600',
+    bomShare: '24.6%',
+    keyMetric: '300W Pure Sine',
+    whyItMatters:
+      'Delivers clean household-grade 230V electricity with zero exhaust or 78 dB engine clatter—safe for sensitive digital UPI soundboxes, LEDs, fans, and rural PHC coolers.',
     standard: '300W Continuous • Overload Auto-Trip',
     summary:
-      'Delivers clean, flicker-free 230V AC for stall LEDs and fans alongside 12V DC / USB ports for UPI soundboxes and PHC vaccine coolers.',
+      'Converts the 48V LFP DC bus into clean pure sine-wave 230V AC alongside regulated 12V DC and dual USB outlets.',
     specs: [
-      '1× 230V AC 3-pin universal socket (pure sine wave)',
-      '1× 12V DC regulated barrel output + 2× 5V USB fast ports',
-      'Zero exhaust smoke, zero open flame, completely silent (0 dB)',
+      '1× 230V AC universal 3-pin pure sine socket (flicker-free LED & fan drive)',
+      '1× 12V DC regulated output + 2× 5V USB ports for UPI POS & phones',
+      'Completely silent (0 dB) with instant auto-trip above 300W continuous load',
     ],
-    svgX: 448,
-    svgY: 152,
+    svgX: 534,
+    svgY: 184,
   },
   {
     id: 'enclosure',
     number: '05',
     title: 'IP65 Rugged Aluminum Enclosure',
     subtitle: '12 kg Portable Frame • Quick-Swap Latch',
-    bomCost: 'Included in ₹1,600 Housing & Inverter',
+    bomCost: '₹1,300',
+    bomShare: '20.0%',
+    keyMetric: '12 kg • IP65',
+    whyItMatters:
+      'Light enough for any vendor to carry by hand during 2-minute depot swaps, yet sealed against monsoon rain, street dust, and tampering.',
     standard: 'IP65 Dust & Monsoon Rain Sealed',
     summary:
-      'Compact 12 kg carry chassis built for effortless 2-minute depot swaps by street vendors without technical training.',
+      'Extruded aluminum frame integrating ergonomic top carry handle, tamper-evident fasteners, and EIS QA certification.',
     specs: [
-      'Dust-tight & water-jet resistant for monsoon vending',
-      'Ergonomic top carry bar for single-hand transport',
-      'Tamper-evident fasteners linked to BMS chassis alarm',
+      'Total deployable pack weight of 12 kg—half the weight of diesel gens + cans',
+      'IP65 weather sealing protects electronics in open-air monsoon markets',
+      'Quick-release terminal bay enables <2-minute depot charging swaps',
     ],
-    svgX: 462,
-    svgY: 72,
-  },
-];
-
-export const STALL_APPLIANCES = [
-  { id: 'leds', name: '2× 15W LED Stall Bulbs', watts: 30, port: '230V AC', defaultOn: true },
-  { id: 'fan', name: 'Pedestal Stall Fan', watts: 55, port: '230V AC', defaultOn: true },
-  { id: 'pos', name: 'UPI Soundbox + Phone Charger', watts: 15, port: '5V USB', defaultOn: true },
-  { id: 'strip', name: 'Display Canopy Strip Light', watts: 20, port: '12V DC', defaultOn: false },
-  { id: 'fridge', name: 'PHC Vaccine Cooler (12V)', watts: 65, port: '12V DC', defaultOn: false },
-  { id: 'mixer', name: 'Mini Spice / Juice Blender', watts: 150, port: '230V AC', defaultOn: false },
-];
-
-export function calculateApplianceRuntime(
-  selectedIds = [],
-  usableWh = 1200,
-  inverterEfficiency = 0.9,
-  maxWatts = 300
-) {
-  const activeAppliances = STALL_APPLIANCES.filter(a => selectedIds.includes(a.id));
-  const totalWatts = activeAppliances.reduce((sum, a) => sum + a.watts, 0);
-  const isOverload = totalWatts > maxWatts;
-  const currentAmps = Number((totalWatts / 48).toFixed(2));
-  const effectiveWh = usableWh * inverterEfficiency;
-  const runtimeHours = totalWatts > 0 ? Number((effectiveWh / totalWatts).toFixed(1)) : 0;
-
-  return {
-    activeCount: activeAppliances.length,
-    totalWatts,
-    maxWatts,
-    isOverload,
-    currentAmps,
-    runtimeHours,
-    loadPct: Math.min(100, Math.round((totalWatts / maxWatts) * 100)),
-  };
-}
-
-export const STALL_COMPARISON_ROWS = [
-  {
-    dimension: 'Daily Operating Cost',
-    diesel: '₹115 / day (fuel + rental)',
-    evCycle: '₹40 / day fixed UPI BaaS (-65%)',
-  },
-  {
-    dimension: 'Acoustic Noise Level',
-    diesel: 'Loud (>78 dB engine clatter)',
-    evCycle: '0 dB (completely silent)',
-  },
-  {
-    dimension: 'Local Exhaust & Fumes',
-    diesel: 'High PM2.5, NOx & toxic soot',
-    evCycle: 'Zero local tailpipe emissions',
-  },
-  {
-    dimension: 'Weight & Portability',
-    diesel: '22+ kg engine + fuel jerrycans',
-    evCycle: '12 kg IP65 plug-and-play pack',
-  },
-  {
-    dimension: 'Power Stability & Ports',
-    diesel: 'Fluctuating AC; risky for POS',
-    evCycle: '300W pure sine 230V AC + 12V DC + USB',
-  },
-  {
-    dimension: 'Evening Vending Impact',
-    diesel: 'Cut short by fuel rationing',
-    evCycle: '+3–4 hrs nightly (+18.5–26% profit)',
+    svgX: 542,
+    svgY: 78,
   },
 ];
 

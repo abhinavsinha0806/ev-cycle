@@ -14,9 +14,6 @@ import {
 import { buildBatteryPassportPayload } from '../src/utils/batteryPassport';
 import {
   HARDWARE_HOTSPOTS,
-  STALL_APPLIANCES,
-  calculateApplianceRuntime,
-  STALL_COMPARISON_ROWS,
   ROLLOUT_PHASES
 } from '../src/data/productSpecs';
 
@@ -193,8 +190,8 @@ describe('Scannable Digital Battery Passport', () => {
   });
 });
 
-describe('EV-Cycle Hardware Specs, Appliance Load & Rollout Milestones', () => {
-  test('HARDWARE_HOTSPOTS defines all 5 physical subsystems', () => {
+describe('EV-Cycle Hardware Specs & Rollout Milestones', () => {
+  test('HARDWARE_HOTSPOTS defines all 5 physical subsystems with complete explainer metadata', () => {
     expect(HARDWARE_HOTSPOTS.map(h => h.id)).toEqual([
       'cells',
       'liner',
@@ -202,24 +199,15 @@ describe('EV-Cycle Hardware Specs, Appliance Load & Rollout Milestones', () => {
       'inverter',
       'enclosure',
     ]);
+    HARDWARE_HOTSPOTS.forEach(spot => {
+      expect(spot.whyItMatters.length).toBeGreaterThan(20);
+      expect(spot.keyMetric.length).toBeGreaterThan(3);
+      expect(spot.bomCost.length).toBeGreaterThan(2);
+      expect(spot.specs.length).toBeGreaterThanOrEqual(3);
+    });
   });
 
-  test('calculateApplianceRuntime computes accurate wattage, 48V draw, runtime, and 300W overload protection', () => {
-    const defaultIds = STALL_APPLIANCES.filter(a => a.defaultOn).map(a => a.id);
-    const nominalLoad = calculateApplianceRuntime(defaultIds);
-    expect(nominalLoad.totalWatts).toBe(100);
-    expect(nominalLoad.isOverload).toBe(false);
-    expect(nominalLoad.currentAmps).toBeCloseTo(2.08, 2);
-    expect(nominalLoad.runtimeHours).toBe(10.8);
-
-    const allIds = STALL_APPLIANCES.map(a => a.id);
-    const overload = calculateApplianceRuntime(allIds);
-    expect(overload.totalWatts).toBe(335);
-    expect(overload.isOverload).toBe(true);
-  });
-
-  test('STALL_COMPARISON_ROWS and ROLLOUT_PHASES cover all report dimensions and phases', () => {
-    expect(STALL_COMPARISON_ROWS.length).toBe(6);
+  test('ROLLOUT_PHASES covers all 3 report deployment phases (50, 500, 1000 units)', () => {
     expect(ROLLOUT_PHASES.map(p => p.fleetSize)).toEqual([50, 500, 1000]);
   });
 });
