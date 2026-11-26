@@ -149,7 +149,7 @@ export default function HardwareBlueprint() {
             {/* Interactive Animated Vector Cutaway */}
             <svg
               viewBox="0 0 640 380"
-              className="w-full max-h-[420px] select-none"
+              className="w-full h-auto max-h-[480px] my-auto select-none"
               role="img"
               aria-label="Animated cutaway architecture of the EV-Cycle 1.2 kWh portable power unit"
             >
@@ -217,7 +217,7 @@ export default function HardwareBlueprint() {
                   strokeWidth={isSelectedLayer('enclosure') ? '3' : '2'}
                 />
                 <rect x="82" y="74" width="466" height="232" rx="14" fill="#111827" stroke="#334155" strokeWidth="1.2" />
-                <text x="96" y="92" fontSize="9" fontWeight="700" fill="#64748B" fontFamily="JetBrains Mono, monospace">
+                <text x="74" y="332" fontSize="9.5" fontWeight="700" fill="#94A3B8" fontFamily="JetBrains Mono, monospace">
                   IP65 WEATHERPROOF ALUMINUM CHASSIS
                 </text>
               </g>
