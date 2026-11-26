@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.netlify/
+Presentations/
+posters/
+Report Format/
+docs/
+EV_Cycle_Master_Project_Document.*
+EV_Cycle_Project_Report.md
+extracted_doc_text.txt
+test_*.docx
+~$_*
+build_clean_docx.ps1
+build_master_pdf.ps1
+generate_master_doc.cjs
+.DS_Store
