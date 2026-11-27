@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   Cpu,
-  Layers,
   Zap,
   Sun,
   ShieldAlert,
@@ -39,7 +38,6 @@ const POWER_MODES = [
 
 export default function HardwareBlueprint() {
   const [selectedId, setSelectedId] = useState(HARDWARE_HOTSPOTS[0].id);
-  const [exploded, setExploded] = useState(false);
   const [powerMode, setPowerMode] = useState('discharge');
 
   const activeIdx = HARDWARE_HOTSPOTS.findIndex(h => h.id === selectedId);
@@ -77,28 +75,6 @@ export default function HardwareBlueprint() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
-            {/* Cutaway vs Exploded View Toggle */}
-            <div className="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200/80">
-              <button
-                type="button"
-                onClick={() => setExploded(false)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  !exploded ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                Assembled Cutaway
-              </button>
-              <button
-                type="button"
-                onClick={() => setExploded(true)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                  exploded ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-500 hover:text-slate-900'
-                }`}
-              >
-                <Layers className="w-3.5 h-3.5" /> Exploded View
-              </button>
-            </div>
-
             {/* Power Flow Mode Selector */}
             <div className="inline-flex flex-wrap items-center p-1 rounded-xl bg-slate-100 border border-slate-200/80 gap-1">
               {POWER_MODES.map((mode) => {
@@ -142,7 +118,7 @@ export default function HardwareBlueprint() {
               </div>
 
               <span className="text-[11px] font-mono text-slate-500">
-                {exploded ? 'EXPLODED LAYER VIEW' : 'ASSEMBLED CUTAWAY'} • 360 × 240 × 190 mm
+                ASSEMBLED CUTAWAY • 360 × 240 × 190 mm
               </span>
             </div>
 
@@ -198,13 +174,7 @@ export default function HardwareBlueprint() {
               </g>
 
               {/* LAYER 5: IP65 Rugged Aluminum Enclosure + Top Handle */}
-              <g
-                className="transition-transform duration-700 ease-out"
-                style={{
-                  transform: exploded ? 'translate(0px, -10px)' : 'translate(0px, 0px)',
-                  opacity: isSelectedLayer('enclosure') ? 1 : 0.9,
-                }}
-              >
+              <g style={{ opacity: isSelectedLayer('enclosure') ? 1 : 0.9 }}>
                 {/* Top Carry Handle */}
                 <path
                   d="M235,62 L235,38 C235,28 243,24 253,24 L377,24 C387,24 395,28 395,38 L395,62"
@@ -239,13 +209,7 @@ export default function HardwareBlueprint() {
               </g>
 
               {/* LAYER 2: Phase-Change Flame-Retardant Thermal Liner */}
-              <g
-                className="transition-transform duration-700 ease-out"
-                style={{
-                  transform: exploded ? 'translate(-12px, 12px)' : 'translate(0px, 0px)',
-                  opacity: isSelectedLayer('liner') ? 1 : 0.92,
-                }}
-              >
+              <g style={{ opacity: isSelectedLayer('liner') ? 1 : 0.92 }}>
                 <rect
                   x="102"
                   y="132"
@@ -313,13 +277,7 @@ export default function HardwareBlueprint() {
               </g>
 
               {/* LAYER 3: Smart Active-Balancing BMS + 4G IoT Antenna */}
-              <g
-                className="transition-transform duration-700 ease-out"
-                style={{
-                  transform: exploded ? 'translate(0px, -18px)' : 'translate(0px, 0px)',
-                  opacity: isSelectedLayer('bms') ? 1 : 0.92,
-                }}
-              >
+              <g style={{ opacity: isSelectedLayer('bms') ? 1 : 0.92 }}>
                 {/* Trace connecting pin 03 to BMS */}
                 <line x1="142" y1="100" x2="156" y2="100" stroke={powerMode === 'cutoff' ? '#E11D48' : '#059669'} strokeWidth="2" />
                 {/* 4G Antenna + Signal Waves */}
@@ -365,13 +323,7 @@ export default function HardwareBlueprint() {
               </g>
 
               {/* LAYER 4: 300W Pure Sine-Wave Inverter & Output Ports */}
-              <g
-                className="transition-transform duration-700 ease-out"
-                style={{
-                  transform: exploded ? 'translate(18px, 0px)' : 'translate(0px, 0px)',
-                  opacity: isSelectedLayer('inverter') ? 1 : 0.92,
-                }}
-              >
+              <g style={{ opacity: isSelectedLayer('inverter') ? 1 : 0.92 }}>
                 <rect
                   x="402"
                   y="104"
@@ -530,7 +482,7 @@ export default function HardwareBlueprint() {
 
             {/* Bottom Legend Bar inside CAD Stage */}
             <div className="mt-3 pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
-              <span>Click any numbered pin (01–05) or toggle Exploded View to inspect layers</span>
+              <span>Click any numbered pin (01–05) or subsystem card below to inspect layers</span>
               <span className="font-mono text-emerald-700 font-semibold">
                 {HARDWARE_HOTSPOTS.length} Modular Subsystems
               </span>

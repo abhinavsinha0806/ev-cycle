@@ -36,7 +36,7 @@ The web application (`src/pages/*`) is organized into five interactive modules a
    - 4-stage **Ellen MacArthur Foundation** cascading circular loop and measurable **UN SDG 7, 8, 11, 12, and 13** alignment.
 
 2. **Hardware Architecture** (`ProductExperiencePage.jsx`, `HardwareBlueprint.jsx`, `SolarSwapCabinet.jsx`)
-   - Interactive **1.2 kWh IP65** unit CAD cutaway supporting `Assembled Cutaway` and `Exploded View` states.
+   - Interactive **1.2 kWh IP65** animated CAD cutaway highlighting all assembled internal subsystems.
    - Three live operating simulation modes (`Evening Discharge`, `Solar Charge`, `55°C Safety Cutoff`) with animated power flow.
    - Five inspectable hardware hotspots (`01`–`05`): repurposed 16S LFP cell array, ceramic/intumescent thermal liner, smart 4G BMS, 300 W pure sine inverter, and IP65 powder-coated enclosure.
    - Solar depot swap cabinet status and the 3-phase scaling roadmap (**50 → 500 → 1,000 units**).
