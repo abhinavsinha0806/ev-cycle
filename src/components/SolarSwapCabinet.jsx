@@ -51,7 +51,7 @@ export default function SolarSwapCabinet({ packs = [], onSelectPack }) {
       </div>
 
       {/* 12-Bay Locker Cabinet Grid */}
-      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-6 gap-3">
+      <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-50 via-slate-50/80 to-emerald-50/40 border border-slate-200/90 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-6 gap-3">
         {cabinetBays.map((pack, idx) => {
           const meta = STATUS_META[pack.status] || STATUS_META['Active Discharging'];
           const bayLabel = `BAY ${String(idx + 1).padStart(2, '0')}`;
@@ -67,10 +67,10 @@ export default function SolarSwapCabinet({ packs = [], onSelectPack }) {
             <div
               key={pack.id}
               onClick={() => onSelectPack?.(pack)}
-              className="p-3.5 rounded-xl bg-slate-800/90 hover:bg-slate-800 border border-slate-700 hover:border-emerald-500/60 cursor-pointer transition-all flex flex-col justify-between gap-2.5 group"
+              className="p-3.5 rounded-xl bg-white hover:bg-emerald-50/30 border border-slate-200/90 hover:border-emerald-400 shadow-2xs hover:shadow-sm cursor-pointer transition-all flex flex-col justify-between gap-2.5 group"
             >
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] font-bold text-slate-300">{bayLabel}</span>
+                <span className="font-mono text-[11px] font-bold text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded-md">{bayLabel}</span>
                 <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 ${meta.pillClass}`}>
                   <span className={`w-1.5 h-1.5 rounded-full ${meta.dotClass}`} />
                   {meta.shortLabel}
@@ -78,24 +78,24 @@ export default function SolarSwapCabinet({ packs = [], onSelectPack }) {
               </div>
 
               <div>
-                <div className="flex items-center justify-between text-xs font-mono font-bold text-white">
+                <div className="flex items-center justify-between text-xs font-mono font-bold text-slate-900">
                   <span>{pack.id}</span>
-                  <span className="text-emerald-400">{pack.soc}%</span>
+                  <span className={pack.soc < 20 ? 'text-amber-600' : 'text-emerald-700'}>{pack.soc}%</span>
                 </div>
-                <div className="text-[11px] text-slate-400 truncate mt-0.5">{bayRole}</div>
+                <div className="text-[11px] font-medium text-slate-600 truncate mt-0.5">{bayRole}</div>
                 <div className="text-[10px] text-slate-500 truncate">{pack.vendor}</div>
               </div>
 
               <div className="space-y-1.5">
-                <div className="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-slate-200/80 h-1.5 rounded-full overflow-hidden">
                   <div
-                    className={`h-full rounded-full ${pack.soc < 20 ? 'bg-amber-400' : 'bg-emerald-400'}`}
+                    className={`h-full rounded-full ${pack.soc < 20 ? 'bg-amber-500' : 'bg-emerald-500'}`}
                     style={{ width: `${pack.soc}%` }}
                   />
                 </div>
-                <div className="flex items-center justify-between text-[10px] font-mono text-slate-400">
+                <div className="flex items-center justify-between text-[10px] font-mono text-slate-500">
                   <span>{pack.temp}°C • {pack.deltaIR}mΩ</span>
-                  <span className="text-emerald-400 inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
+                  <span className="text-emerald-700 font-semibold inline-flex items-center gap-0.5 group-hover:translate-x-0.5 transition-transform">
                     <BatteryCharging className="w-3 h-3" /> Inspect <ArrowUpRight className="w-3 h-3" />
                   </span>
                 </div>
