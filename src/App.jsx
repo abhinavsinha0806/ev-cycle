@@ -7,7 +7,9 @@ import ProductExperiencePage from './pages/ProductExperiencePage';
 import FleetTelemetryPage from './pages/FleetTelemetryPage';
 import UnitEconomicsPage from './pages/UnitEconomicsPage';
 import ReverseLogisticsPage from './pages/ReverseLogisticsPage';
+import PassportSamplePage from './pages/PassportSamplePage';
 import { BATTERY_FLEET, getFleetSummary } from './data/batteryFleetData';
+import { getPassportIdFromLocation } from './utils/batteryPassport';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -16,6 +18,23 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedPackId, setSelectedPackId] = useState(null);
   const [fleetData, setFleetData] = useState(BATTERY_FLEET);
+  const [passportPackId, setPassportPackId] = useState(() =>
+    typeof window !== 'undefined'
+      ? getPassportIdFromLocation(window.location.search, window.location.hash)
+      : null
+  );
+
+  useEffect(() => {
+    const syncPassportFromUrl = () => {
+      setPassportPackId(getPassportIdFromLocation(window.location.search, window.location.hash));
+    };
+    window.addEventListener('popstate', syncPassportFromUrl);
+    window.addEventListener('hashchange', syncPassportFromUrl);
+    return () => {
+      window.removeEventListener('popstate', syncPassportFromUrl);
+      window.removeEventListener('hashchange', syncPassportFromUrl);
+    };
+  }, []);
 
   // Background Live IoT Telemetry Simulation (Always Active)
   useEffect(() => {
@@ -72,6 +91,31 @@ export default function App() {
     ? fleetData.length
     : fleetData.filter(p => p.hubId === selectedHub).length;
   const selectedPack = fleetData.find(p => p.id === selectedPackId) || null;
+
+  const handleSelectPassportPack = (packId) => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', `?passport=${encodeURIComponent(packId)}`);
+    }
+    setPassportPackId(packId);
+  };
+
+  const handleExitPassport = () => {
+    if (typeof window !== 'undefined') {
+      window.history.pushState({}, '', window.location.pathname);
+    }
+    setPassportPackId(null);
+  };
+
+  if (passportPackId) {
+    return (
+      <PassportSamplePage
+        packId={passportPackId}
+        fleet={fleetData}
+        onSelectPackId={handleSelectPassportPack}
+        onExitPassport={handleExitPassport}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#F4F6F9] flex flex-col lg:flex-row text-slate-800">

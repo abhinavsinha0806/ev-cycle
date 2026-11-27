@@ -11,7 +11,12 @@ import {
   EIS_SUMMARY,
   EPR_REGISTRY_BATCHES
 } from '../src/data/sustainabilityMetrics';
-import { buildBatteryPassportPayload } from '../src/utils/batteryPassport';
+import {
+  DEFAULT_PASSPORT_BASE_URL,
+  buildBatteryPassportPayload,
+  buildBatteryPassportUrl,
+  getPassportIdFromLocation,
+} from '../src/utils/batteryPassport';
 import {
   HARDWARE_HOTSPOTS,
   ROLLOUT_PHASES
@@ -187,6 +192,26 @@ describe('Scannable Digital Battery Passport', () => {
     const qr = QRCode.create(payload, { errorCorrectionLevel: 'M' });
     expect(qr.modules.size).toBeGreaterThanOrEqual(21);
     expect(qr.modules.data.length).toBe(qr.modules.size * qr.modules.size);
+  });
+
+  test('buildBatteryPassportUrl returns default GitHub Pages URL and produces a valid square QR bit matrix', () => {
+    const url = buildBatteryPassportUrl(BATTERY_FLEET[0]);
+    expect(url).toBe(`${DEFAULT_PASSPORT_BASE_URL}?passport=${BATTERY_FLEET[0].id}`);
+
+    const qr = QRCode.create(url, { errorCorrectionLevel: 'M' });
+    expect(qr.modules.size).toBeGreaterThanOrEqual(21);
+    expect(qr.modules.data.length).toBe(qr.modules.size * qr.modules.size);
+  });
+
+  test('buildBatteryPassportUrl honors custom baseUrl', () => {
+    const url = buildBatteryPassportUrl(BATTERY_FLEET[0], 'https://custom.example.com/ev/');
+    expect(url).toBe('https://custom.example.com/ev/?passport=EVC-48V-101');
+  });
+
+  test('getPassportIdFromLocation parses query and hash passport identifiers cleanly', () => {
+    expect(getPassportIdFromLocation('?passport=EVC-48V-105', '')).toBe('EVC-48V-105');
+    expect(getPassportIdFromLocation('', '#/passport/EVC-48V-112')).toBe('EVC-48V-112');
+    expect(getPassportIdFromLocation('', '')).toBeNull();
   });
 });
 

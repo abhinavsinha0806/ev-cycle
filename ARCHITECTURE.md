@@ -18,23 +18,24 @@ This document describes the repository structure, deterministic simulation datas
 ├── README.md                           # Project overview, economics, AI & prototype disclosures
 ├── ARCHITECTURE.md                     # Technical architecture & test invariants
 ├── src/
-│   ├── App.jsx                         # Global hub/status/search filters, tab routing & drawers
+│   ├── App.jsx                         # Global hub/status/search filters, URL passport & tab routing
 │   ├── main.jsx                        # React 19 entry point
 │   ├── index.css                       # Global utility styles & animation keyframes
 │   ├── pages/
 │   │   ├── ExecutiveOverviewPage.jsx   # Fleet KPIs, 24h load curve, expense bars, SDGs & cascading loop
-│   │   ├── ProductExperiencePage.jsx   # Hardware architecture showcase, solar swap cabinet & rollout
+│   │   ├── ProductExperiencePage.jsx   # Hardware architecture showcase & animated cutaway host
 │   │   ├── FleetTelemetryPage.jsx      # Searchable 50-unit registry & SoH/ΔIR diagnostics
 │   │   ├── UnitEconomicsPage.jsx       # CAPEX breakdown, ₹40/day BaaS cashflow & scale modeling
-│   │   └── ReverseLogisticsPage.jsx    # EIS screening throughput, LFP vs NMC matrix & EPR batches
+│   │   ├── ReverseLogisticsPage.jsx    # EIS screening throughput, LFP vs NMC matrix & EPR batches
+│   │   └── PassportSamplePage.jsx      # Standalone Digital Battery Passport verification page
 │   ├── components/
 │   │   ├── Sidebar.jsx                 # Desktop/mobile navigation across 5 platform modules
 │   │   ├── Header.jsx                  # Search bar, hub/status filters & active unit counters
 │   │   ├── CircularProgressRing.jsx    # SVG radial progress ring for fleet SoH metrics
-│   │   ├── HardwareBlueprint.jsx       # Animated 1.2 kWh IP65 SVG CAD cutaway (Assembled/Exploded + 5 hotspots)
+│   │   ├── HardwareBlueprint.jsx       # Light-mode animated 1.2 kWh IP65 SVG CAD cutaway (5 hotspots)
 │   │   ├── SolarSwapCabinet.jsx        # 4-bay solar charging depot cabinet visualizer
 │   │   ├── PackDossierDrawer.jsx       # Slide-over pack dossier with 16S voltage distribution
-│   │   ├── BatteryPassportQr.jsx       # Client-side QR generator using qrcode package
+│   │   ├── BatteryPassportQr.jsx       # Client-side URL QR generator + sample passport launcher
 │   │   └── EprCertificateModal.jsx     # CPCB EPR batch compliance certificate modal
 │   ├── data/
 │   │   ├── batteryFleetData.js         # 50 discrete 1.2 kWh LFP packs & BASE_HOURLY_CURVE
@@ -42,9 +43,9 @@ This document describes the repository structure, deterministic simulation datas
 │   │   ├── financialModel.js           # CAPEX, ₹40/day tariff, OPEX, margin & payback constants
 │   │   └── sustainabilityMetrics.js    # 1,000-unit ESG targets, EIS yields, SDGs & EPR batch logs
 │   └── utils/
-│       └── batteryPassport.js          # buildBatteryPassportPayload(pack) formatter
+│       └── batteryPassport.js          # Scannable passport URL builder, parser & text formatter
 └── tests/
-    └── dashboardLogic.test.js          # 20 automated checks validating domain math & data integrity
+    └── dashboardLogic.test.js          # Automated checks validating domain math, QR URL & data integrity
 ```
 
 ---
@@ -76,25 +77,25 @@ All views consume structured modules in `src/data/` so charts, tables, and drawe
 
 ---
 
-## 3. Offline Digital Battery Passport (`src/utils/batteryPassport.js`)
+## 3. Scannable Digital Battery Passport (`src/utils/batteryPassport.js` & `src/pages/PassportSamplePage.jsx`)
 
-`buildBatteryPassportPayload(pack)` constructs a compact, newline-delimited passport string rendered client-side into a scannable QR matrix by `BatteryPassportQr.jsx` (using `qrcode` v1.5.4). Each payload includes the unit identifier, pack chemistry/ratings, measured SoH and ΔIR metrics, and concludes with the regulatory compliance tag:
+`buildBatteryPassportUrl(pack, baseUrl)` builds a live verification URL (`?passport=<UNIT_ID>`) targeting the hosted EV-Cycle site (`DEFAULT_PASSPORT_BASE_URL` fallback during local dev/tests) and encodes it client-side into a scannable QR SVG via `BatteryPassportQr.jsx` (using `qrcode` v1.5.4). Scanning the QR code or clicking **Open Sample Page** routes through `getPassportIdFromLocation` in `src/App.jsx` to render `PassportSamplePage.jsx` with the unit's BIS IS 16893 badge, SoH/ΔIR telemetry, 4-stage provenance timeline, 16S voltage distribution, and quick unit switcher without requiring a separate server route.
+
+`buildBatteryPassportPayload(pack)` continues to provide the structured newline-delimited dossier string for clipboard/payload inspection ending with:
 
 ```text
 STD:BIS IS-16893 PASS
 ```
 
-Because the QR matrix is generated directly in the browser without external API calls, pack passports remain scannable even in offline field depots.
-
 ---
 
 ## 4. Verification Suite (`tests/dashboardLogic.test.js`)
 
-Run `bun test` to execute **20 unit tests** verifying:
+Run `bun test` to execute **23 unit tests** verifying:
 1. Fleet size (50 units), hub distribution (20 / 18 / 12), SoH bounds, ΔIR screening limits, 16S voltage balance (<25 mV), and the 12.4 kW evening discharge peak.
 2. CAPEX summation, monthly BaaS revenue/margin percentages, unsubsidized and EPR-offset payback math, and diesel comparison savings.
 3. Sustainability targets, EIS screening yields, and CPCB EPR batch reconciliation.
-4. QR Digital Battery Passport payload formatting and matrix generation invariants.
+4. QR Digital Battery Passport payload formatting, live `?passport=<UNIT_ID>` URL generation, location parsing (`query` + `hash`), and square QR matrix invariants.
 5. Hardware subsystem hotspots and 3-phase rollout roadmap alignment.
 
 ---
